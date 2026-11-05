@@ -114,25 +114,39 @@ The SQLite implementation enforces primary keys, unique emails and skill names, 
 ## 8. Query support
 The accompanying SQL script includes updated versions of all five Check-in 1 queries: SQL Basics offers, SQL Basics tutors, Jordan's learning requests, tutor/learner matching, and unmet demand. The new matching query checks both a shared `skill_id` and an overlapping availability day. The original five skill-based matches all happen to have at least one shared day in this sample dataset; the extra check becomes useful when new posts are added.
 
-## 9. Troubleshooting and reflection — review and personalize
-This is a **proposed technical reflection**, not a claim that the student independently performed these actions. After personally running the script, revise it to describe what actually happened:
+## 9. Problem-Solving Journey and Testing Experience
 
-> The main design challenge was deciding where availability belonged. At first, splitting `Mon,Wed` into separate rows seemed sufficient, but it duplicated every other attribute of the post. Identifying the partial dependency on `post_id` showed why availability needed its own table. Another important distinction was that extracting `Skill` improved consistency without being strictly necessary to reach 3NF. I checked the change by reconstructing the original posts through a view, comparing row counts, and checking foreign-key integrity. This helped me understand normalization as a way to preserve facts while reducing redundancy rather than simply adding more tables.
+For Check-in 2, I focused on understanding how normalization improves the database structure of my SkillSwap application. The original design stored student information and skill posts in two tables. The updated design separates skills and availability into their own tables to reduce repeated information and improve data consistency.
 
-**Suggested personal verification:** Run `sqlite3 skillswap.db < skillswap_checkin2.sql`, then check `SELECT COUNT(*) FROM LegacySkillPost;` (expected 11), `SELECT COUNT(*) FROM PostAvailability;` (expected 13), and `PRAGMA foreign_key_check;` (expected no rows). Record any real errors and fixes you encounter here before submitting.
+I used DB Browser for SQLite to execute and test the updated SQL script. First, I checked whether the original records were preserved after normalization. I executed SQL queries to count the records and confirmed that the database contained 5 students, 5 skills, 11 skill posts, and 13 availability records.
+
+Next, I checked the relationships between tables using `PRAGMA foreign_key_check`, which returned zero violations. I also executed JOIN queries to retrieve student names, skill names, and post types. The query successfully returned all 11 skill posts, confirming that the information could be reconstructed from the normalized tables.
+
+To test data integrity, I intentionally attempted to insert another skill named Python. SQLite returned the error `UNIQUE constraint failed: Skill.skill_name`. This was an expected error and demonstrated that the database prevents duplicate skill names.
+
+Finally, I tested the availability records using a JOIN between SkillPost, Skill, and PostAvailability. The query executed successfully, confirming that availability information could be retrieved from separate records.
+
+These tests helped me verify the updated database structure and understand how normalization, foreign keys, and uniqueness constraints contribute to data consistency.
+
+AI assistance was used to suggest the database design, generate parts of the SQL implementation, and guide the testing process. I executed the tests in DB Browser for SQLite and reviewed their results.
 
 ## 10. AI use disclosure
 Me: I completed Check-in 1 of my SkillSwap Database Project. How can I improve the database design for Check-in 2?
+
 AI: Your initial database contains Student and SkillPost tables. For Check-in 2, you can improve the design by applying normalization up to Third Normal Form (3NF) and separating repeated information into related tables.
 
 Me: What changes should I make to achieve 3NF?
+
 AI: You can introduce a separate Skill table to avoid repeating skill names and a PostAvailability table to store availability days individually. This reduces redundancy and improves data consistency.
 
 Me: How do these changes help prevent database anomalies?
+
 AI: Separating skill information prevents update inconsistencies, while storing availability separately makes it easier to add, modify, or remove individual days without affecting unrelated data.
 
 Me: How can I verify that the updated database works correctly?
+
 AI: You can execute the SQLite script, check the inserted records, run JOIN queries to reconstruct the original data, and use PRAGMA foreign_key_check to verify referential integrity.
 
 Me: What should I include in my final Check-in 2 submission?
+
 AI: Include a normalization report explaining 1NF, 2NF, and 3NF, the updated SQL implementation, an ER diagram showing table relationships, and a README with execution instructions.
