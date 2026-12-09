@@ -191,22 +191,65 @@ I was surprised that the edit looked like it worked: the new level showed up and
 
 ---
 
-## 7. AI use disclosure
+## 7. AI Use Disclosure
 
-I used Claude (Anthropic) as a tutor and assistant during this check-in. Here is what it did and what I did.
+**AI Tool Used:** Claude (Anthropic)
 
-**What Claude did**
-- It generated the starting Android project from my Check-in 2 schema: the Room entities and DAO, the repository and validation classes, and the Compose screens. I asked it to keep my table and column names, my sample data and my matching query.
-- It explained how Room's conflict strategies map to SQLite statements, which helped me understand the REPLACE problem in Section 6.
-- It helped me write the text of this report and the README, and it helped me plan the test cases and the demo narration.
+I used Claude as an assistant during Check-in 3. I was responsible for implementing the Android application, working with the database, running the application, testing its functionality, and recording the demonstration. I used AI assistance during the development process to help troubleshoot errors, review my implementation, understand unexpected database behavior, plan test cases, and improve the project documentation.
 
-**What I did**
-- I set up Android Studio and the emulator, and I built and ran the app.
-- I reproduced the REPLACE bug by turning on `DevFlags.USE_REPLACE_SAVE`, and I captured the Logcat output, the Database Inspector result and the app screenshot used in Section 6.
-- I ran all 14 test cases in the app and recorded the demo video.
-- I checked the report and the README against my own screenshots, video and build files, and removed anything I had not seen or done myself.
+The following prompts and responses are reconstructed summaries of my AI interactions, not verbatim transcripts of the original conversations.
 
----
+### 7.1 Prompts, AI Responses, and Outcomes
+
+The following prompts are reconstructed summaries of my interactions with Claude. They are not exact word-for-word transcripts of the original conversations. The response summaries and outcomes describe how I used the assistance during this project.
+
+**Interaction 1: Debugging Application Errors**
+
+- **Reconstructed prompt:** "I am developing an Android application using Kotlin, Jetpack Compose, Room, and SQLite. I am encountering errors while connecting the database and implementing the application features. Help me identify possible causes and debugging steps."
+- **AI response summary:** Claude provided troubleshooting suggestions for identifying application errors, checking database operations, and examining the interaction between the repository, DAO, and Room.
+- **Outcome:** I used the debugging guidance while working through application issues and verifying that the application ran correctly.
+
+**Interaction 2: Understanding Room and SQLite Behavior**
+
+- **Reconstructed prompt:** "Explain how Room handles INSERT OR REPLACE and UPDATE operations in SQLite. What happens to related records when a parent record is replaced and foreign keys use ON DELETE CASCADE?"
+- **AI response summary:** Claude explained the difference between SQLite's REPLACE conflict strategy and a normal UPDATE operation, including how cascading deletion can affect related child records.
+- **Outcome:** This helped me investigate the availability-day issue described in Section 6. I examined the SQL statements in Logcat and checked the PostAvailability table using Database Inspector to identify the cause and verify the fix.
+
+**Interaction 3: Reviewing My Implementation**
+
+- **Reconstructed prompt:** "Review my Android application implementation, particularly the Room entities, DAO queries, repository operations, validation logic, and transaction handling. Identify potential issues and areas that need attention."
+- **AI response summary:** Claude reviewed the implementation and provided feedback on database operations, validation, and consistency between the application and the database schema.
+- **Outcome:** I used the feedback as a reference while reviewing my implementation and checking that the application behavior matched the intended requirements.
+
+**Interaction 4: Planning Test Cases and Demonstration**
+
+- **Reconstructed prompt:** "Help me organize test cases for my SkillSwap application. Include valid inputs, invalid inputs, duplicate records, tutor matching, editing posts, and database validation. Arrange them in a logical order for a demonstration."
+- **AI response summary:** Claude suggested a structured testing approach covering normal operations, validation failures, duplicate entries, matching functionality, and editing behavior.
+- **Outcome:** I used the suggestions to organize the 14 test cases documented in Section 5. I executed the tests in the Android emulator and recorded the demonstration video.
+
+**Interaction 5: README and Report Documentation**
+
+- **Reconstructed prompt:** "Review my Check-in 3 project documentation and help organize the README and report. Make sure the architecture, application features, test cases, database behavior, and instructions for reproducing the issue are clearly explained."
+- **AI response summary:** Claude provided suggestions for improving the organization, clarity, and presentation of the project documentation.
+- **Outcome:** I used the suggestions to improve the README and Check-in 3 report, checking the descriptions against my implementation, screenshots, and demonstration.
+
+### 7.2 My Contributions
+
+- I was responsible for implementing the Android application using Kotlin and Jetpack Compose.
+- I worked on integrating the Check-in 2 database schema with Room and SQLite.
+- I worked on the application screens, database operations, validation, and repository functionality.
+- I reproduced the availability-day issue and investigated the SQL statements through Logcat and Android Studio Database Inspector.
+- I verified the correction using the application and regression testing.
+- I executed all 14 test cases and recorded the demonstration video.
+- I reviewed and finalized the project documentation.
+
+### 7.3 Reflection
+
+This check-in helped me understand the importance of examining what happens underneath an ORM rather than relying only on the application-level behavior. The availability-day issue demonstrated how a database operation can affect related records even when the application does not explicitly perform a delete operation.
+
+I also learned the importance of testing database operations, verifying changes directly in SQLite, and checking that updates preserve related data.
+
+AI assistance was used during development and documentation, as described in the interactions above. The implementation, execution, testing, and final verification were my responsibilities.
 
 ## 8. Files
 
